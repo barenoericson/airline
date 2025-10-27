@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperial Airline | Premium Travel Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-crown"></i>
+                <h2>Imperial Airline</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="#booking" class="nav-link">Book Flights</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#destinations" class="nav-link">Destinations <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-content">
+                            <div class="dropdown-section">
+                                <h4>Popular Destinations</h4>
+                                <a href="#"><i class="fas fa-map-marker-alt"></i> Paris, France</a>
+                                <a href="#"><i class="fas fa-map-marker-alt"></i> Tokyo, Japan</a>
+                                <a href="#"><i class="fas fa-map-marker-alt"></i> New York, USA</a>
+                                <a href="#"><i class="fas fa-map-marker-alt"></i> Dubai, UAE</a>
+                            </div>
+                            <div class="dropdown-section">
+                                <h4>Beach Getaways</h4>
+                                <a href="#"><i class="fas fa-umbrella-beach"></i> Bali, Indonesia</a>
+                                <a href="#"><i class="fas fa-umbrella-beach"></i> Maldives</a>
+                                <a href="#"><i class="fas fa-umbrella-beach"></i> Phuket, Thailand</a>
+                            </div>
+                            <div class="dropdown-section">
+                                <h4>Adventure</h4>
+                                <a href="#"><i class="fas fa-mountain"></i> Swiss Alps</a>
+                                <a href="#"><i class="fas fa-hiking"></i> New Zealand</a>
+                                <a href="#"><i class="fas fa-tree"></i> Costa Rica</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#support" class="nav-link">Support <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-content">
+                            <a href="#"><i class="fas fa-headset"></i> Customer Service</a>
+                            <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+                            <a href="#"><i class="fas fa-suitcase"></i> Baggage Info</a>
+                            <a href="#"><i class="fas fa-clipboard-list"></i> Check-in</a>
+                            <a href="#"><i class="fas fa-plane"></i> Flight Status</a>
+                            <a href="#"><i class="fas fa-file-alt"></i> Travel Advisory</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <div class="auth-buttons">
+                    <button class="btn-signin" id="signInBtn">
+                        <i class="fas fa-user"></i>
+                        Sign In
+                    </button>
+                    <button class="btn-signup" id="signUpBtn">Sign Up</button>
+                </div>
+                <div class="user-menu hidden" id="userMenu">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <span class="user-name">Welcome, User!</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <a href="#"><i class="fas fa-user"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-ticket-alt"></i> My Bookings</a>
+                        <a href="#"><i class="fas fa-heart"></i> Saved Trips</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="sign-out"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your Imperial Airline account</p>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Sign In</button>
+                </form>
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+                <div class="social-auth">
+                    <button class="btn-social btn-google">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button class="btn-social btn-facebook">
+                        <i class="fab fa-facebook"></i>
+                        Facebook
+                    </button>
+                </div>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="switchToSignUp">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signUpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <p>Join Imperial Airline for better travel experience</p>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" placeholder="First name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Last name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Create Account</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="switchToSignIn">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero-background">
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <div class="badge">Premium Travel Experience</div>
+                            <h1>Discover The World <span class="highlight">With Imperial</span></h1>
+                            <p class="hero-description">Experience luxury comfort, exceptional service, and unforgettable journeys to over 200 destinations worldwide.</p>
+                            <div class="hero-stats">
+                                <div class="stat">
+                                    <div class="stat-number">50M+</div>
+                                    <div class="stat-label">Happy Travelers</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-number">200+</div>
+                                    <div class="stat-label">Destinations</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-number">24/7</div>
+                                    <div class="stat-label">Support</div>
+                                </div>
+                            </div>
+                            <button id="bookFlightBtn" class="btn-hero">
+                                <span>Book Your Flight</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="airplane-image-container">
+                                <img src="images/Airplane-Sky-201811-001-720x475-removebg-preview.png" alt="Imperial Airline Airplane" class="airplane-image">
+                                <div class="flight-path-overlay">
+                                    <div class="flight-path"></div>
+                                </div>
+                            </div>
+                            <div class="clouds">
+                                <div class="cloud"></div>
+                                <div class="cloud"></div>
+                                <div class="cloud"></div>
+                                <div class="cloud"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Booking Section -->
+    <section id="quick-booking" class="section">
+        <div class="container">
+            <div class="quick-booking-card">
+                <h2>Find Your Perfect Flight</h2>
+                <p>Search and compare flights from 500+ airlines</p>
+                <form class="quick-booking-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-plane-departure"></i> From</label>
+                            <input type="text" placeholder="City or airport" value="New York (JFK)">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-plane-arrival"></i> To</label>
+                            <input type="text" placeholder="City or airport" value="London (LHR)">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-alt"></i> Departure</label>
+                            <input type="date" value="2024-02-15">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-alt"></i> Return</label>
+                            <input type="date" value="2024-02-22">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-users"></i> Travelers</label>
+                            <select>
+                                <option>1 Adult</option>
+                                <option selected>2 Adults</option>
+                                <option>3 Adults</option>
+                                <option>4 Adults</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-chair"></i> Class</label>
+                            <select>
+                                <option>Economy</option>
+                                <option>Premium Economy</option>
+                                <option>Business</option>
+                                <option>First Class</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary btn-large btn-full">
+                        <i class="fas fa-search"></i>
+                        Search Flights
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Destinations</h2>
+                <p>Discover amazing places around the world</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1502602898536-47ad22581b52?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')">
+                        <div class="destination-overlay">
+                            <span class="destination-price">From $499</span>
+                        </div>
+                    </div>
+                    <div class="destination-info">
+                        <h3>Paris, France</h3>
+                        <p>The city of love and lights</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 7h 30m</span>
+                            <span><i class="fas fa-plane"></i> Daily flights</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1540959733332-0b10d1fd3331?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')">
+                        <div class="destination-overlay">
+                            <span class="destination-price">From $899</span>
+                        </div>
+                    </div>
+                    <div class="destination-info">
+                        <h3>Tokyo, Japan</h3>
+                        <p>Where tradition meets innovation</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 13h 20m</span>
+                            <span><i class="fas fa-plane"></i> 12 flights/week</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image" style="background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')">
+                        <div class="destination-overlay">
+                            <span class="destination-price">From $399</span>
+                        </div>
+                    </div>
+                    <div class="destination-info">
+                        <h3>Dubai, UAE</h3>
+                        <p>Luxury and modern architecture</p>
+                        <div class="destination-meta">
+                            <span><i class="fas fa-clock"></i> 12h 45m</span>
+                            <span><i class="fas fa-plane"></i> Daily flights</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How Can We Help You?</h2>
+                <p>Get assistance with your travel needs</p>
+            </div>
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Customer Support</h3>
+                    <p>Get help anytime with our round-the-clock customer service team</p>
+                    <a href="#" class="support-link">Contact Support <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-suitcase"></i>
+                    </div>
+                    <h3>Baggage Information</h3>
+                    <p>Learn about baggage allowances, fees, and restrictions</p>
+                    <a href="#" class="support-link">View Details <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Online Check-in</h3>
+                    <p>Check in for your flight online and save time at the airport</p>
+                    <a href="#" class="support-link">Check In <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Flight Status</h3>
+                    <p>Check real-time flight status and get updates on delays</p>
+                    <a href="#" class="support-link">Check Status <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Process Section -->
+    <section id="booking-process" class="section">
+        <div class="container">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-icon">1</div>
+                        <span>Booking Details</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-icon">2</div>
+                        <span>Select Flight</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-icon">3</div>
+                        <span>Passenger Info</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <div class="step-icon">4</div>
+                        <span>Confirmation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Booking Details -->
+            <div id="step-1" class="form-step active">
+                <div class="step-header">
+                    <div class="step-status">
+                        <i class="fas fa-edit"></i>
+                        <span>Step 1 of 4</span>
+                    </div>
+                    <h2>Where would you like to go?</h2>
+                    <p>Tell us about your travel plans and we'll find the best flights for you</p>
+                </div>
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="from" class="form-label">
+                                <i class="fas fa-plane-departure"></i>
+                                From
+                            </label>
+                            <input type="text" id="from" name="from" required placeholder="City or airport">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="to" class="form-label">
+                                <i class="fas fa-plane-arrival"></i>
+                                To
+                            </label>
+                            <input type="text" id="to" name="to" required placeholder="City or airport">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">
+                                <i class="fas fa-route"></i>
+                                Trip Type
+                            </label>
+                            <div class="trip-type-selector">
+                                <input type="radio" id="roundtrip" name="flightType" value="roundtrip" checked>
+                                <label for="roundtrip" class="trip-option">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    Round Trip
+                                </label>
+                                
+                                <input type="radio" id="oneway" name="flightType" value="oneway">
+                                <label for="oneway" class="trip-option">
+                                    <i class="fas fa-arrow-right"></i>
+                                    One Way
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="departDate" class="form-label">
+                                <i class="fas fa-calendar-alt"></i>
+                                Departure Date
+                            </label>
+                            <input type="date" id="departDate" name="departDate" required>
+                        </div>
+
+                        <div class="form-group" id="returnDateGroup">
+                            <label for="returnDate" class="form-label">
+                                <i class="fas fa-calendar-alt"></i>
+                                Return Date
+                            </label>
+                            <input type="date" id="returnDate" name="returnDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passengers" class="form-label">
+                                <i class="fas fa-users"></i>
+                                Passengers
+                            </label>
+                            <div class="passenger-selector">
+                                <select id="passengers" name="passengers" required>
+                                    <option value="1">1 Passenger</option>
+                                    <option value="2" selected>2 Passengers</option>
+                                    <option value="3">3 Passengers</option>
+                                    <option value="4">4 Passengers</option>
+                                    <option value="5">5 Passengers</option>
+                                    <option value="6">6 Passengers</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="searchFlights" class="btn-primary btn-large">
+                            <span>Search Flights</span>
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: Flight Selection -->
+            <div id="step-2" class="form-step">
+                <div class="step-header">
+                    <div class="step-status">
+                        <i class="fas fa-plane"></i>
+                        <span>Step 2 of 4</span>
+                    </div>
+                    <h2>Available Flights</h2>
+                    <p>Choose the flight that best fits your schedule and preferences</p>
+                </div>
+                <div class="flight-filters">
+                    <div class="filter-group">
+                        <label>Sort by:</label>
+                        <select id="sortFlights">
+                            <option value="price">Price (Low to High)</option>
+                            <option value="duration">Duration</option>
+                            <option value="departure">Departure Time</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="flightsContainer" class="flights-container"></div>
+                <div class="navigation-buttons">
+                    <button type="button" id="backToBooking" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Passenger Information -->
+            <div id="step-3" class="form-step">
+                <div class="step-header">
+                    <div class="step-status">
+                        <i class="fas fa-users"></i>
+                        <span>Step 3 of 4</span>
+                    </div>
+                    <h2>Passenger Information</h2>
+                    <p>Please provide details for all passengers</p>
+                </div>
+                <div id="passengerForms" class="passenger-forms"></div>
+                <div class="navigation-buttons">
+                    <button type="button" id="backToFlights" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Flights
+                    </button>
+                    <button type="button" id="toSummary" class="btn-primary">
+                        Continue to Summary
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Summary -->
+            <div id="step-4" class="form-step">
+                <div class="step-header">
+                    <div class="step-status">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Step 4 of 4</span>
+                    </div>
+                    <h2>Booking Summary</h2>
+                    <p>Review your booking details before confirmation</p>
+                </div>
+                
+                <!-- Promo Code Section -->
+                <div class="promo-section">
+                    <h3><i class="fas fa-tag"></i> Special Offers</h3>
+                    <div id="promoContainer" class="promo-container">
+                        <!-- Promo codes will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <div id="summaryContent" class="summary-content"></div>
+                <div class="navigation-buttons">
+                    <button type="button" id="backToPassengers" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Passengers
+                    </button>
+                    <button type="button" id="confirmBooking" class="btn-primary btn-large">
+                        <i class="fas fa-lock"></i>
+                        Confirm & Book Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message hidden">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Booking Confirmed! 🎉</h2>
+                <div id="successDetails"></div>
+                <div class="success-actions">
+                    <button type="button" id="newBooking" class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Book Another Flight
+                    </button>
+                    <button type="button" class="btn-outline" onclick="window.print()">
+                        <i class="fas fa-print"></i>
+                        Print Receipt
+                    </button>
+                    <button type="button" class="btn-secondary">
+                        <i class="fas fa-envelope"></i>
+                        Email Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
